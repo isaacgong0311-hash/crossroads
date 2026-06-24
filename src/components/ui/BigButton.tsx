@@ -21,19 +21,21 @@ export function BigButton({
   ...props
 }: BigButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2.5 font-display font-semibold rounded-button transition-all duration-150 focus-visible:outline-none focus-visible:shadow-focus select-none disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.97]";
+    "inline-flex items-center justify-center gap-2.5 font-display rounded-button transition-all duration-150 focus-visible:outline-none focus-visible:shadow-focus select-none disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.99]";
 
   const sizes = {
     normal: "min-h-[3rem] px-6 py-3 text-base",
     large: "min-h-[3.5rem] px-8 py-4 text-lg",
   };
 
+  // Letterpress feel: a confident bone fill with dark ink text for the primary
+  // action; hairline-bordered for secondary. No glow.
   const variants = {
     primary:
-      "bg-brand-gradient text-white shadow-button hover:shadow-glow-brand hover:brightness-110",
+      "bg-text-primary text-ink-900 font-semibold shadow-button hover:bg-white",
     secondary:
-      "bg-ink-600 border border-ink-400 text-text-primary hover:bg-ink-500 hover:border-brand-primary",
-    ghost: "bg-transparent text-text-secondary hover:text-text-primary hover:bg-ink-600",
+      "bg-transparent border border-ink-400 text-text-primary hover:border-path-amber hover:text-path-amber",
+    ghost: "bg-transparent text-text-secondary hover:text-text-primary",
   };
 
   return (

@@ -12,41 +12,47 @@ html {
 }
 
 body {
-  background-color: #0E0B1A;
-  color: #F5F3FF;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #100e0c;
+  color: #f3ecdd;
   min-height: 100vh;
 }
 
-/* Twilight backdrop with drifting glow */
-.twilight-bg {
-  background-color: #0E0B1A;
-  background-image:
-    radial-gradient(1100px 580px at 50% -12%, rgba(139, 92, 246, 0.22), transparent 60%),
-    radial-gradient(820px 460px at 88% 8%, rgba(45, 212, 191, 0.12), transparent 55%),
-    radial-gradient(820px 460px at 6% 26%, rgba(251, 113, 133, 0.12), transparent 55%);
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* Subtle starfield */
-.stars::before {
+/* Deep paper backdrop — a quiet warm vignette, no neon glow */
+.twilight-bg {
+  background-color: #100E0C;
+  background-image:
+    radial-gradient(1100px 600px at 50% -16%, rgba(201, 154, 75, 0.08), transparent 64%),
+    radial-gradient(900px 520px at 88% 6%, rgba(111, 179, 154, 0.045), transparent 60%),
+    radial-gradient(900px 520px at 6% 28%, rgba(206, 113, 120, 0.045), transparent 60%);
+}
+
+/* Paper grain — faint tactile noise over everything */
+.grain::after {
   content: "";
   position: fixed;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(1px 1px at 70% 60%, rgba(255, 255, 255, 0.4), transparent),
-    radial-gradient(1px 1px at 40% 80%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(1px 1px at 85% 25%, rgba(255, 255, 255, 0.35), transparent),
-    radial-gradient(1px 1px at 10% 70%, rgba(255, 255, 255, 0.45), transparent);
-  background-size: 100% 100%;
-  opacity: 0.5;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 *:focus-visible {
-  outline: 3px solid #8b5cf6;
+  outline: 2px solid #C99A4B;
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 *:focus:not(:focus-visible) {
   outline: none;
@@ -56,14 +62,14 @@ body {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #16131f;
+  background: #16130f;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2e2748;
+  background: #332c22;
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3157;
+  background: #4a4030;
 }
 
 /* Message entrance */
@@ -109,24 +115,43 @@ body {
   animation: typingDot 1.2s ease-in-out 0.36s infinite;
 }
 
-/* Gradient text */
-.text-gradient {
-  background: linear-gradient(135deg, #a78bfa, #f5b544 55%, #fb7185);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Accent ink — a single confident ochre, set in the display serif */
+.ink-accent {
+  color: #E0A24A;
+  font-style: italic;
 }
 
 /* Glass panel */
 .glass {
-  background: rgba(28, 24, 48, 0.6);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(46, 39, 72, 0.9);
+  background: rgba(28, 24, 19, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(51, 44, 34, 0.9);
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  /* Editorial small-caps kicker */
+  .kicker {
+    font-variant: small-caps;
+    letter-spacing: 0.18em;
+    text-transform: lowercase;
+  }
+  /* Hairline rule */
+  .rule {
+    border: 0;
+    border-top: 1px solid #332c22;
+  }
+  /* Drop cap for the letter */
+  .dropcap::first-letter {
+    float: left;
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 600;
+    font-size: 3.4em;
+    line-height: 0.82;
+    padding: 0.06em 0.12em 0 0;
+    color: #E0A24A;
   }
 }

@@ -53,11 +53,15 @@ export default function ReflectionPage() {
   return (
     <main className="mx-auto max-w-2xl px-6 py-14">
       <header className="animate-fade-in text-center">
-        <div className="mx-auto mb-4 flex w-fit gap-2 text-3xl">
-          <span>🜂</span>
+        <p className="kicker text-sm text-text-muted">from your three futures</p>
+        <h1 className="mt-3 font-display text-4xl font-semibold text-text-primary sm:text-5xl">
+          A letter from <span className="ink-accent">all of you</span>
+        </h1>
+        <div className="mx-auto mt-5 flex w-fit items-center gap-3 text-path-amber" aria-hidden="true">
+          <span className="h-px w-8 bg-path-amber/50" />
+          <span className="font-display text-sm italic tracking-widest">I · II · III</span>
+          <span className="h-px w-8 bg-path-amber/50" />
         </div>
-        <h1 className="text-3xl font-bold text-text-primary sm:text-4xl">A letter from all of you</h1>
-        <p className="mt-2 text-sm text-text-muted">Written by your three futures, for you today.</p>
       </header>
 
       {!data && !error && (
@@ -80,27 +84,25 @@ export default function ReflectionPage() {
 
       {data && (
         <article className="mt-10 animate-slide-up">
-          <div className="rounded-card border border-ink-400 bg-ink-600/80 p-7 shadow-card">
-            <p className="font-serif text-lg leading-relaxed text-text-primary whitespace-pre-wrap">
+          <div className="border-y border-ink-400 bg-ink-600/40 px-2 py-9 sm:px-8">
+            <p className="dropcap font-serif text-lg leading-[1.8] text-text-primary whitespace-pre-wrap">
               {data.letter}
             </p>
-            <p className="mt-5 text-right font-serif italic text-text-secondary">— all of us</p>
+            <p className="mt-6 text-right font-display text-lg italic text-path-amber">— all of us</p>
           </div>
 
           {data.steps.length > 0 && (
-            <section className="mt-8">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-text-muted">
-                Three things you could do this week
-              </h2>
-              <ul className="mt-4 space-y-3">
+            <section className="mt-10">
+              <h2 className="kicker text-sm text-text-muted">three things you could do this week</h2>
+              <ul className="mt-5 divide-y divide-ink-400 border-y border-ink-400">
                 {data.steps.map((step, i) => {
-                  const accents = ["bg-amber-gradient", "bg-teal-gradient", "bg-rose-gradient"];
+                  const inks = ["text-path-amber", "text-path-teal", "text-path-rose"];
                   return (
-                    <li key={i} className="flex items-start gap-3 rounded-card border border-ink-400 bg-ink-600 p-4">
-                      <span className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-pill text-sm font-bold text-white ${accents[i % 3]}`}>
-                        {i + 1}
+                    <li key={i} className="flex items-baseline gap-4 py-4">
+                      <span className={`font-display text-2xl italic leading-none ${inks[i % 3]}`}>
+                        {["I", "II", "III", "IV", "V"][i] ?? i + 1}
                       </span>
-                      <span className="pt-1 text-text-primary">{step}</span>
+                      <span className="text-text-primary">{step}</span>
                     </li>
                   );
                 })}
@@ -109,7 +111,7 @@ export default function ReflectionPage() {
           )}
 
           {data.closing && (
-            <p className="mt-10 text-center text-xl font-display text-gradient text-balance">
+            <p className="mx-auto mt-12 max-w-lg text-center font-display text-2xl italic text-text-primary text-balance">
               {data.closing}
             </p>
           )}

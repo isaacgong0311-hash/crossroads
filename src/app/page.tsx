@@ -64,14 +64,15 @@ export default function HomePage() {
   if (loading) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-        <div className="relative mb-10 h-24 w-24">
-          <span className="absolute inset-0 rounded-pill bg-path-amber/40 blur-xl animate-pulse" />
-          <span className="absolute inset-0 rounded-pill bg-path-teal/30 blur-xl animate-pulse" style={{ animationDelay: "0.4s" }} />
-          <span className="absolute inset-0 rounded-pill bg-path-rose/30 blur-xl animate-pulse" style={{ animationDelay: "0.8s" }} />
-          <div className="relative flex h-full w-full items-center justify-center text-5xl animate-float">🔮</div>
+        <div className="mb-8 flex items-center gap-4 text-path-amber" aria-hidden="true">
+          <span className="h-px w-10 bg-path-amber/50" />
+          <span className="font-display text-2xl italic tracking-widest">I · II · III</span>
+          <span className="h-px w-10 bg-path-amber/50" />
         </div>
-        <p className="animate-fade-in text-xl font-display text-text-primary">{loadingLine}</p>
-        <p className="mt-2 text-sm text-text-muted">This takes a few seconds.</p>
+        <p className="animate-fade-in font-display text-2xl italic text-text-primary text-balance" aria-live="polite">
+          {loadingLine}
+        </p>
+        <p className="mt-3 kicker text-sm text-text-muted">this takes a few seconds</p>
       </main>
     );
   }
@@ -80,15 +81,17 @@ export default function HomePage() {
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-6 py-12">
       {/* Hero */}
       <header className="animate-slide-up text-center">
-        <span className="inline-flex items-center gap-2 rounded-pill border border-ink-400 bg-ink-700/60 px-4 py-1.5 text-sm text-text-secondary">
-          <span aria-hidden="true">✦</span> {APP_NAME}
+        <span className="kicker inline-flex items-center gap-3 text-sm text-text-muted">
+          <span className="h-px w-6 bg-ink-400" aria-hidden="true" />
+          {APP_NAME}
+          <span className="h-px w-6 bg-ink-400" aria-hidden="true" />
         </span>
-        <h1 className="mt-6 text-4xl font-bold leading-tight text-text-primary sm:text-5xl text-balance">
-          Meet <span className="text-gradient">who you could become</span>.
+        <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.04] text-text-primary sm:text-6xl text-balance">
+          Meet <span className="ink-accent">who you could become</span>.
         </h1>
-        <p className="mx-auto mt-4 max-w-md text-lg text-text-secondary text-balance">
-          Tell us where you stand today. We&apos;ll show you three versions of yourself,
-          ten years from now — and let you talk to each one.
+        <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-text-secondary text-balance">
+          Tell us where you stand today. You&apos;ll meet three versions of yourself,
+          ten years on — and you can talk to each one.
         </p>
       </header>
 

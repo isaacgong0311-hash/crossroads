@@ -5,45 +5,45 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Twilight base — the "standing at a crossroads at dusk" feeling
+        // Ink on deep paper — a warm near-black, like dusk on old letterpaper
         ink: {
-          900: "#08070F", // deepest background
-          800: "#0E0B1A", // page background
-          700: "#16131F", // raised surface
-          600: "#1C1830", // card surface
-          500: "#241F3A", // hover surface
-          400: "#2E2748", // border
+          900: "#0A0908", // deepest
+          800: "#100E0C", // page background (warm near-black)
+          700: "#16130F", // raised surface
+          600: "#1C1813", // card surface
+          500: "#241F18", // hover surface
+          400: "#332C22", // hairline border (warm)
         },
         text: {
-          primary: "#F5F3FF",
-          secondary: "#B4ACD0",
-          muted: "#7E7699",
+          primary: "#F3ECDD", // warm bone
+          secondary: "#B7AE9C", // warm grey
+          muted: "#857C6C",
         },
-        // Primary brand — luminous violet (CTAs, focus)
+        // Accent through-line — ochre ink, not neon
         brand: {
-          primary: "#8B5CF6",
-          secondary: "#7C3AED",
-          glow: "#A78BFA",
+          primary: "#C99A4B",
+          secondary: "#A87E37",
+          glow: "#E3B86A",
         },
-        // The three paths — each future self owns a color
+        // The three paths — each future self owns an editorial ink
         path: {
-          amber: "#F5B544",
-          "amber-soft": "#7A5A1E",
-          teal: "#2DD4BF",
-          "teal-soft": "#1A5A54",
-          rose: "#FB7185",
-          "rose-soft": "#7A2E3E",
+          amber: "#E0A24A", // ochre
+          "amber-soft": "#4A3A1E",
+          teal: "#6FB39A", // pine
+          "teal-soft": "#2A3F37",
+          rose: "#CE7178", // oxblood rose
+          "rose-soft": "#43282B",
         },
         status: {
-          listening: "#60A5FA",
-          speaking: "#2DD4BF",
-          error: "#F87171",
+          listening: "#7BA6C9",
+          speaking: "#6FB39A",
+          error: "#D88A6A",
         },
       },
       fontFamily: {
-        sans: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif"],
-        display: ["ui-sans-serif", "system-ui", "Segoe UI", "sans-serif"],
-        serif: ["Georgia", "Cambria", "Times New Roman", "serif"],
+        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif"],
+        display: ["var(--font-fraunces)", "Georgia", "Cambria", "serif"],
+        serif: ["var(--font-fraunces)", "Georgia", "Cambria", "Times New Roman", "serif"],
       },
       borderRadius: {
         card: "1.5rem",
@@ -51,22 +51,22 @@ const config: Config = {
         pill: "9999px",
       },
       boxShadow: {
-        card: "0 10px 40px rgba(0,0,0,0.45)",
-        "card-hover": "0 20px 60px rgba(0,0,0,0.55)",
-        button: "0 6px 20px rgba(139,92,246,0.35)",
-        "glow-amber": "0 0 40px rgba(245,181,68,0.35)",
-        "glow-teal": "0 0 40px rgba(45,212,191,0.35)",
-        "glow-rose": "0 0 40px rgba(251,113,133,0.35)",
-        "glow-brand": "0 0 40px rgba(139,92,246,0.4)",
-        focus: "0 0 0 4px rgba(139,92,246,0.45)",
+        card: "0 12px 40px rgba(0,0,0,0.5)",
+        "card-hover": "0 22px 60px rgba(0,0,0,0.6)",
+        button: "0 2px 0 rgba(0,0,0,0.5)",
+        "glow-amber": "0 14px 40px -18px rgba(224,162,74,0.55)",
+        "glow-teal": "0 14px 40px -18px rgba(111,179,154,0.55)",
+        "glow-rose": "0 14px 40px -18px rgba(206,113,120,0.55)",
+        "glow-brand": "0 14px 40px -18px rgba(201,154,75,0.5)",
+        focus: "0 0 0 3px rgba(201,154,75,0.5)",
       },
       backgroundImage: {
-        "brand-gradient": "linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%)",
-        "amber-gradient": "linear-gradient(135deg, #F5B544 0%, #D97706 100%)",
-        "teal-gradient": "linear-gradient(135deg, #2DD4BF 0%, #0E9F8E 100%)",
-        "rose-gradient": "linear-gradient(135deg, #FB7185 0%, #E11D6B 100%)",
+        "brand-gradient": "linear-gradient(180deg, #D8AE62 0%, #C99A4B 100%)",
+        "amber-gradient": "linear-gradient(180deg, #E0A24A 0%, #B97F2E 100%)",
+        "teal-gradient": "linear-gradient(180deg, #6FB39A 0%, #4C8770 100%)",
+        "rose-gradient": "linear-gradient(180deg, #CE7178 0%, #A8505A 100%)",
         twilight:
-          "radial-gradient(1200px 600px at 50% -10%, rgba(139,92,246,0.18), transparent 60%), radial-gradient(900px 500px at 90% 10%, rgba(45,212,191,0.10), transparent 55%), radial-gradient(900px 500px at 5% 30%, rgba(251,113,133,0.10), transparent 55%)",
+          "radial-gradient(1100px 560px at 50% -14%, rgba(201,154,75,0.10), transparent 62%), radial-gradient(820px 460px at 92% 8%, rgba(111,179,154,0.06), transparent 58%), radial-gradient(820px 460px at 4% 30%, rgba(206,113,120,0.06), transparent 58%)",
       },
       animation: {
         "fade-in": "fadeIn 0.5s ease-out both",

@@ -119,7 +119,7 @@ export function ChatInput({
           onClick={handleSend}
           disabled={!inputText.trim() || isLoading || isListening || disabled}
           aria-label="Send message"
-          className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-pill bg-brand-gradient text-white shadow-button transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed active:scale-95"
+          className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-pill bg-text-primary text-ink-900 transition hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed active:scale-95"
         >
           <span className="text-lg" aria-hidden="true">{isLoading ? "…" : "↑"}</span>
         </button>
